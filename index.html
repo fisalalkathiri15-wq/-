@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legacy Town</title>
+<style>
+    body {margin:0;font-family:sans-serif;background:#3b0a4a;color:#f2f2f2;transition:background 0.3s;}
+    header {background:linear-gradient(90deg,#2a0532,#5a0f73);padding:25px;text-align:center;font-size:32px;font-weight:bold;letter-spacing:2px;}
+    nav {display:flex;justify-content:center;gap:25px;background:#5a0f73;padding:12px;}
+    nav a {color:#f2f2f2;text-decoration:none;font-size:20px;font-weight:bold;cursor:pointer;transition:0.3s;}
+    nav a:hover {color:#ffd700;}
+    .page {display:none;padding:35px;max-width:900px;margin:auto;}
+    .active {display:block;animation:fadeIn 0.5s ease-in-out;}
+    @keyframes fadeIn {from {opacity:0;} to {opacity:1;}}
+    .category-btn {background:linear-gradient(90deg,#4b0082,#6a0dad);color:white;padding:18px;border:none;border-radius:12px;font-size:22px;width:100%;text-align:right;cursor:pointer;margin-bottom:18px;transition:all 0.3s ease;}
+    .category-btn:hover {background:linear-gradient(90deg,#6a0dad,#9b30ff);transform:scale(1.02);}
+    .content-box {display:none;background:#eeeeee;color:#222;padding:30px;border-radius:12px;margin-bottom:20px;font-size:20px;line-height:1.8;white-space:pre-line;animation:slideDown 0.4s ease forwards;overflow:hidden;}
+    @keyframes slideDown {from {height:0;opacity:0;} to {height:auto;opacity:1;}}
+    input, select {width:100%;padding:12px;margin:8px 0 15px 0;border-radius:6px;border:1px solid #ccc;font-size:18px;}
+    button.submit-btn {background:#6a0dad;color:white;border:none;padding:14px 22px;font-size:20px;border-radius:10px;cursor:pointer;transition:0.3s;}
+    button.submit-btn:hover {background:#9b30ff;transform:scale(1.05);}
+</style>
+</head>
+<body>
+
+<header>Legacy Town</header>
+<nav>
+    <a onclick="showPage('home')">الرئيسية</a>
+    <a onclick="showPage('jobs')">الوظائف</a>
+    <a onclick="showPage('tests')">اختبار الوظائف</a>
+</nav>
+
+<section id="home" class="page active">
+    <h1>ياكم الله في سيرفر Legacy Town</h1>
+    <p style="font-size:22px; margin-top:20px;">
+        المتخصص في الرول بلاي — نقدم أفضل تجربة رول بلاي في الشرق الأوسط.<br>
+        انضم الينا الآن وابدأ حياتك كما تحب!
+    </p>
+</section>
+
+<section id="jobs" class="page">
+    <button class="category-btn" onclick="toggleContent('j1')">شرطي</button>
+    <div id="j1" class="content-box">
+        المسؤوليات: حفظ النظام، مكافحة الجريمة، متابعة الجرائم.<br>
+        <strong>للاختبار:</strong> اذهب لصفحة اختبار الوظائف واختر "شرطي".
+    </div>
+    <button class="category-btn" onclick="toggleContent('j2')">مجرم</button>
+    <div id="j2" class="content-box">
+        المسؤوليات: التحدي ضمن قوانين الرول بلاي، تنفيذ سيناريو العصابات.<br>
+        <strong>للاختبار:</strong> اذهب لصفحة اختبار الوظائف واختر "مجرم".
+    </div>
+    <button class="category-btn" onclick="toggleContent('j3')">مسعف</button>
+    <div id="j3" class="content-box">
+        المسؤوليات: تقديم الإسعافات الطارئة، نقل المرضى، دعم الخدمات الطبية.<br>
+        <strong>للاختبار:</strong> اذهب لصفحة اختبار الوظائف واختر "مسعف".
+    </div>
+    <button class="category-btn" onclick="toggleContent('j4')">تكسي</button>
+    <div id="j4" class="content-box">
+        المسؤوليات: نقل اللاعبين داخل المدينة بسرعة وأمان.<br>
+        <strong>للاختبار:</strong> اذهب لصفحة اختبار الوظائف واختر "تكسي".
+    </div>
+    <button class="category-btn" onclick="toggleContent('j5')">وزارة دفاع</button>
+    <div id="j5" class="content-box">
+        المسؤوليات: الدفاع عن الدولة، حماية المدنيين.<br>
+        <strong>للاختبار:</strong> اذهب لصفحة اختبار الوظائف واختر "وزارة دفاع".
+    </div>
+    <button class="category-btn" onclick="toggleContent('j6')">مباحث</button>
+    <div id="j6" class="content-box">
+        المسؤوليات: التحقيق في الجرائم، متابعة المجرمين، جمع الأدلة.<br>
+        <strong>للاختبار:</strong> اذهب لصفحة اختبار الوظائف واختر "مباحث".
+    </div>
+</section>
+
+<section id="tests" class="page">
+    <h2>اختبار الوظائف</h2>
+    <label>اختر الوظيفة:</label>
+    <select id="jobSelect" onchange="loadQuestions()">
+        <option value="">-- اختر الوظيفة --</option>
+        <option value="شرطي">شرطي</option>
+        <option value="مجرم">مجرم</option>
+        <option value="مسعف">مسعف</option>
+        <option value="تكسي">تكسي</option>
+        <option value="وزارة دفاع">وزارة دفاع</option>
+        <option value="مباحث">مباحث</option>
+    </select>
+
+    <form id="testForm">
+        <div id="questions"></div>
+        <button type="submit" class="submit-btn">إرسال الإجابات</button>
+    </form>
+</section>
+
+<script>
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+function toggleContent(id){
+    const box = document.getElementById(id);
+    box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    if(box.style.display === 'block'){ box.style.animation='slideDown 0.4s ease forwards'; }
+}
+
+const jobQuestions = {
+    "شرطي": [
+        "ماذا يجب أن تفعل عند دخول مجرم لمقره وبدأ بإطلاق النار؟",
+        "كيف تتعامل مع المواطنين أثناء دورية الشرطة؟",
+        "ما هو الواجب تجاه الرتب الأعلى منك؟",
+        "متى يُسمح لك باستخدام القوة؟",
+        "كيف تتصرف إذا شاهدت شخص يخرق القوانين في منطقة آمنة؟",
+        "ما خطوات بدء المداهمة القانونية؟",
+        "كيف تتعامل مع رهينة في حادث؟",
+        "ما هي الطريقة الصحيحة للتواصل مع القوات الميدانية؟",
+        "كيف تحافظ على السرية أثناء المهام؟",
+        "ماذا تفعل إذا تلقّيت أمرًا عسكريًا يتعارض مع القانون؟"
+    ],
+    "مجرم": [
+        "ما الهدف من العداوات؟ وما الأمور الممنوعة فيها؟",
+        "ماذا يجب أن تفعل قبل تنفيذ عملية سرقة؟",
+        "متى يُسمح بالخطف وفق النظام؟",
+        "كيف تحمي نفسك أثناء مواجهة الشرطة؟",
+        "ما هي القواعد عند السيطرة على مناطق العصابات؟",
+        "كيف تحافظ على الولاء داخل العصابة؟",
+        "ما الإجراءات الخاصة عند الاستيلاء على مقر عصابة أخرى؟",
+        "ما أهمية النقاط داخل نظام العصابات؟",
+        "كيف تتعامل مع مهمات خاصة مثل تهريب معدات؟",
+        "متى يجب الانسحاب من مهمة إذا كانت خطيرة؟"
+    ],
+    "مسعف": [
+        "ماذا تفعل إذا استُخدمت الإبرة المنومة على شخص؟",
+        "ما الواجب تجاه المصابين في السيناريو؟",
+        "ما هي خطوات الإنعاش بعد الإغماء الكامل؟",
+        "كيف تتعامل مع المرضى دون التسبب في ضرر لهم؟",
+        "ما القواعد عند التعامل مع العداوات الطبية؟",
+        "متى يجب تسجيل الحالة والإبلاغ عنها؟",
+        "كيف تحافظ على سرية المعلومات الطبية؟",
+        "ما هي الإجراءات الطارئة عند حادث كبير؟",
+        "كيف تتعاون مع زملائك في الحالات الطارئة؟",
+        "ماذا تفعل إذا كان المريض مجرماً؟"
+    ],
+    "تكسي": [
+        "ما الواجب تجاه الركاب أثناء الرحلة؟",
+        "كيف تتعامل مع الركاب الغاضبين أو المشاغبين؟",
+        "متى يجب رفض الركوب؟",
+        "ما هي الطريقة الصحيحة لتجنب مخالفات المرور؟",
+        "كيف تتعامل مع الطرق المزدحمة؟",
+        "ما الإجراءات عند وقوع حادث بسيط أثناء النقل؟",
+        "كيف تحمي نفسك ليلاً أثناء العمل؟",
+        "ما الفرق بين الركاب المدنيين وموظفي الدولة أثناء النقل؟",
+        "كيف تتصرف إذا فقدت الطريق؟",
+        "ما الطريقة الصحيحة للحفاظ على السيارة؟"
+    ],
+    "وزارة دفاع": [
+        "كيف يتم تصنيف التهديدات المختلفة؟",
+        "ما هي قواعد الاشتباك المسموح بها؟",
+        "ما آلية الاستجابة السريعة عند تهديد محتمل؟",
+        "كيف تتعامل مع القطاعات الرسمية المتمردة؟",
+        "متى يُفعل بروتوكول الطوارئ القصوى؟",
+        "ما هي الخطوات لحماية المدنيين أثناء هجوم؟",
+        "كيف يتم التعامل مع قوات العدو؟",
+        "ما واجبك تجاه المعدات والأسلحة؟",
+        "كيف تنسق مع باقي الفرق خلال المهمة؟",
+        "ما أهمية مبدأ الحزم المنضبط؟"
+    ],
+    "مباحث": [
+        "ما الواجب عند استلام قضية جديدة؟",
+        "كيف تجمع الأدلة بشكل آمن؟",
+        "ما هي طريقة التعامل مع المشتبه بهم؟",
+        "متى يجب استدعاء الشهود؟",
+        "كيف تحافظ على سرية التحقيقات؟",
+        "ما خطوات رفع تقرير المباحث للقائد؟",
+        "كيف تتعامل مع تسريب المعلومات؟",
+        "متى تتعاون مع الشرطة ووزارة الداخلية؟",
+        "ما الإجراءات عند التحقيق في قضية كبيرة؟",
+        "كيف تتصرف مع المخالفات الداخلية للمباحث؟"
+    ]
+};
+
+function loadQuestions(){
+    const job = document.getElementById('jobSelect').value;
+    const container = document.getElementById('questions');
+    container.innerHTML='';
+    if(!job) return;
+    jobQuestions[job].forEach((q,i)=>{
+        container.innerHTML+=`<label>${q}</label><input type="text" name="q${i+1}" required>`;
+    });
+}
+
+document.getElementById('testForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const job = document.getElementById('jobSelect').value;
+    let content=`اختبار وظيفة: ${job}\n`;
+    formData.forEach((value,key)=>{content+=`${key}: ${value}\n`});
+    fetch('https://discord.com/api/webhooks/1448236845791182940/zM3NzhfwCgwwDjfCUy2Ri_dDZVg47NS86_JTuRJeazBUKXLWzrODiqtEbP4LyTSb7Q83',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({content})
+    }).then(()=>alert('تم إرسال الإجابات بنجاح!'))
+      .catch(()=>alert('حدث خطأ أثناء الإرسال.'));
+});
+</script>
+
+</body>
+</html>
